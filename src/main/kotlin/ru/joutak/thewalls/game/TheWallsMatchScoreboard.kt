@@ -1,5 +1,6 @@
 package ru.joutak.thewalls.game
 
+import io.papermc.paper.scoreboard.numbers.NumberFormat
 import org.bukkit.Bukkit
 import org.bukkit.ChatColor
 import org.bukkit.entity.Player
@@ -54,6 +55,7 @@ class TheWallsMatchScoreboard(private val game: TheWallsGame) {
         val scoreboard = Bukkit.getScoreboardManager()!!.newScoreboard
         val objective = scoreboard.registerNewObjective("twMatch", "dummy", "§6§lTHE WALLS")
         objective.displaySlot = DisplaySlot.SIDEBAR
+        objective.numberFormat(NumberFormat.blank())
         return PlayerBoard(scoreboard, objective, emptySet())
     }
 
